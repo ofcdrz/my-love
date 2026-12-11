@@ -780,13 +780,13 @@
   <div class="particle" style="top: 25%; left: 75%; animation-duration: 19s; width: 7px; height: 7px;"></div>
 
   <!-- FLOATING MUSIC TOGGLE -->
-  <button class="music-toggle" id="musicToggle" aria-label="Toggle Background Music">
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle Happy Birthday Music">
     <span class="music-bars">
       <span></span>
       <span></span>
       <span></span>
     </span>
-    <span id="musicLabel">Music On</span>
+    <span id="musicLabel">Birthday Tune On</span>
   </button>
 
   <!-- CONFETTI CANVAS -->
@@ -856,7 +856,7 @@
       </div>
     </section>
 
-    <!-- POLAROID MEMORIES GALLERY (Exact GitHub file names) -->
+    <!-- POLAROID MEMORIES GALLERY -->
     <section class="gallery-section fade-up">
       <div class="container">
         <div class="gallery-header">
@@ -901,7 +901,7 @@
       </div>
     </section>
 
-    <!-- SPECIAL SURPRISE -->
+    <!-- SPECIAL SURPRISE (Hinglish Note) -->
     <section class="surprise-section fade-up">
       <div class="container">
         <div class="surprise-label">One More Thing</div>
@@ -915,7 +915,7 @@
             Zindagi humein chahe kahin bhi le jaaye, main hamesha tumhari khushiyon ke liye yahin khada rahunga. 
             Happy Birthday, Nisha!
           </p>
-          <div class="surprise-sign">With all my heart, Danish ✨</div>
+          <div class="surprise-sign">Dil ki gehraiyon se, Danish ✨</div>
         </div>
       </div>
     </section>
@@ -943,40 +943,117 @@
 
   <script>
     (function() {
-      // ---------- SOFT ROMANTIC INSTRUMENTAL MUSIC (Web Audio API) ----------
+      // ---------- HAPPY BIRTHDAY TO YOU MELODY (Soft Piano / Music-Box Synth) ----------
       let audioCtx = null;
       let isPlaying = false;
-      let musicInterval = null;
-      let stepIndex = 0;
+      let loopTimeout = null;
+      let activeTimers = [];
 
-      const melodySequence = [
-        261.63, 329.63, 392.00, 493.88,
-        220.00, 261.63, 329.63, 392.00,
-        174.61, 220.00, 261.63, 329.63,
-        196.00, 246.94, 293.66, 392.00
+      // Note frequencies (C Major / F Major warm music-box range)
+      const NOTES = {
+        C4: 261.63,
+        D4: 293.66,
+        E4: 329.63,
+        F4: 349.23,
+        G4: 392.00,
+        A4: 440.00,
+        Bb4: 466.16,
+        C5: 523.25
+      };
+
+      // "Happy Birthday to You" exact melody with beat durations
+      const happyBirthdaySong = [
+        // Line 1: Hap-py Birth-day to you
+        { note: NOTES.C4, dur: 0.38 },
+        { note: NOTES.C4, dur: 0.22 },
+        { note: NOTES.D4, dur: 0.60 },
+        { note: NOTES.C4, dur: 0.60 },
+        { note: NOTES.F4, dur: 0.60 },
+        { note: NOTES.E4, dur: 1.10 },
+
+        // Line 2: Hap-py Birth-day to you
+        { note: NOTES.C4, dur: 0.38 },
+        { note: NOTES.C4, dur: 0.22 },
+        { note: NOTES.D4, dur: 0.60 },
+        { note: NOTES.C4, dur: 0.60 },
+        { note: NOTES.G4, dur: 0.60 },
+        { note: NOTES.F4, dur: 1.10 },
+
+        // Line 3: Hap-py Birth-day dear Ni-sha
+        { note: NOTES.C4, dur: 0.38 },
+        { note: NOTES.C4, dur: 0.22 },
+        { note: NOTES.C5, dur: 0.60 },
+        { note: NOTES.A4, dur: 0.60 },
+        { note: NOTES.F4, dur: 0.60 },
+        { note: NOTES.E4, dur: 0.60 },
+        { note: NOTES.D4, dur: 1.15 },
+
+        // Line 4: Hap-py Birth-day to you
+        { note: NOTES.Bb4, dur: 0.38 },
+        { note: NOTES.Bb4, dur: 0.22 },
+        { note: NOTES.A4, dur: 0.60 },
+        { note: NOTES.F4, dur: 0.60 },
+        { note: NOTES.G4, dur: 0.60 },
+        { note: NOTES.F4, dur: 1.40 }
       ];
 
-      function playSoftNote(freq) {
+      function playMusicBoxNote(freq, duration) {
         if (!audioCtx || !isPlaying) return;
         const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
+
+        // Primary warm sine tone
+        const osc1 = audioCtx.createOscillator();
+        // Subtle harmonic overtone for music-box sparkle
+        const osc2 = audioCtx.createOscillator();
         const gainNode = audioCtx.createGain();
+        const overtoneGain = audioCtx.createGain();
 
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
 
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        overtoneGain.gain.setValueAtTime(0.15, now);
+
+        // Soft attack and gentle decay
         gainNode.gain.setValueAtTime(0.0001, now);
-        gainNode.gain.exponentialRampToValueAtTime(0.045, now + 0.12);
-        gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+        gainNode.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.85);
 
-        osc.connect(gainNode);
+        osc1.connect(gainNode);
+        osc2.connect(overtoneGain);
+        overtoneGain.connect(gainNode);
         gainNode.connect(audioCtx.destination);
 
-        osc.start(now);
-        osc.stop(now + 2.5);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.9);
+        osc2.stop(now + duration + 0.9);
       }
 
-      function startRomanticMusic() {
+      function scheduleBirthdayMelody() {
+        if (!isPlaying) return;
+        let currentDelay = 0;
+
+        happyBirthdaySong.forEach((item) => {
+          const timer = setTimeout(() => {
+            if (isPlaying) {
+              playMusicBoxNote(item.note, item.dur);
+            }
+          }, currentDelay * 1000);
+          activeTimers.push(timer);
+          currentDelay += item.dur;
+        });
+
+        // Loop smoothly after a gentle 1.6s pause
+        loopTimeout = setTimeout(() => {
+          if (isPlaying) {
+            scheduleBirthdayMelody();
+          }
+        }, (currentDelay + 1.6) * 1000);
+      }
+
+      function startBirthdayMusic() {
         if (!audioCtx) {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
           audioCtx = new AudioContext();
@@ -988,23 +1065,16 @@
 
         isPlaying = true;
         updateMusicUI();
-
-        playSoftNote(melodySequence[stepIndex % melodySequence.length]);
-        stepIndex++;
-
-        musicInterval = setInterval(() => {
-          if (isPlaying) {
-            playSoftNote(melodySequence[stepIndex % melodySequence.length]);
-            stepIndex++;
-          }
-        }, 850);
+        scheduleBirthdayMelody();
       }
 
-      function stopRomanticMusic() {
+      function stopBirthdayMusic() {
         isPlaying = false;
-        if (musicInterval) {
-          clearInterval(musicInterval);
-          musicInterval = null;
+        activeTimers.forEach(t => clearTimeout(t));
+        activeTimers = [];
+        if (loopTimeout) {
+          clearTimeout(loopTimeout);
+          loopTimeout = null;
         }
         updateMusicUI();
       }
@@ -1015,18 +1085,18 @@
       function updateMusicUI() {
         if (isPlaying) {
           musicToggle.classList.add('playing');
-          musicLabel.textContent = 'Music On';
+          musicLabel.textContent = 'Birthday Tune On';
         } else {
           musicToggle.classList.remove('playing');
-          musicLabel.textContent = 'Music Off';
+          musicLabel.textContent = 'Birthday Tune Off';
         }
       }
 
       musicToggle.addEventListener('click', function() {
         if (isPlaying) {
-          stopRomanticMusic();
+          stopBirthdayMusic();
         } else {
-          startRomanticMusic();
+          startBirthdayMusic();
         }
       });
 
@@ -1041,7 +1111,8 @@
         musicToggle.classList.add('visible');
         document.body.style.overflow = 'auto';
 
-        startRomanticMusic();
+        // Play Happy Birthday melody on open
+        startBirthdayMusic();
 
         setTimeout(() => {
           startConfetti();
