@@ -1,18 +1,3 @@
-Phone mein lag hone ka main reason yeh hai ki purane code mein **ek saath 10+ heavy `backdrop-filter: blur(28px)**` layers, **`filter: blur(85px)` wale animated orbs**, aur **400% background gradient animation** chal rahe the, jo mobile GPU ko overload kar dete hain.
-
-Code ko ab **60fps butter-smooth mobile performance** ke liye optimize kar diya gaya hai—bina glassy look kharab kiye:
-
-### Kya Optimize Kiya Gaya Hai:
-
-1. **GPU-Friendly Glassmorphism:** Mobile par `backdrop-filter: blur(12px)` rakha hai (desktop par `20px`) aur `will-change: transform` / `translateZ(0)` hardware acceleration lagaya hai, jisse scroll karte waqt bilkul frame drop nahi hoga.
-2. **Heavy `filter: blur(85px)` Orbs Removed:** Unki jagah light-weight **radial-gradient** background layers lagaye hain jo same glowing glass feel dete hain par 0% GPU lag karte hain.
-3. **Smart Confetti & Noise Removal:** Dotted `.bg-grain` overlay hata diya hai aur phone par confetti particles 120 se 65 kar diye hain taaki tap aur scroll ekdum instant rahe.
-
----
-
-### Updated Smooth Code (`index.html` mein replace karein):
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1210,5 +1195,3 @@ Code ko ab **60fps butter-smooth mobile performance** ke liye optimize kar diya 
   </script>
 </body>
 </html>
-
-```
