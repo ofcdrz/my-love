@@ -24,39 +24,105 @@
 
     body {
       font-family: 'Poppins', sans-serif;
-      background-color: #fcf8f3;
-      color: #3e2e2b;
-      line-height: 1.6;
+      background-color: #fbf6f0;
+      color: #362724;
+      line-height: 1.65;
       overflow-x: hidden;
       font-weight: 300;
       position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ---------- PREMIUM LUXURY BACKGROUND ---------- */
+    /* ---------- PALETTE & GLASS TOKENS ---------- */
+    :root {
+      --champagne: #e8d5b5;
+      --champagne-deep: #d4b991;
+      --blush: #f8dedb;
+      --rose-mist: #f3cbc6;
+      --gold-accent: #b89262;
+      --gold-bright: #cfa874;
+      --charcoal: #362724;
+      --text-soft: #594743;
+
+      /* Ultra-Refined Frosted Glass Tokens */
+      --glass-surface: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.24) 100%
+      );
+      --glass-surface-strong: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.36) 100%
+      );
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-border-subtle: rgba(255, 255, 255, 0.45);
+      --glass-shadow: 
+        0 24px 48px -12px rgba(145, 108, 82, 0.16),
+        0 4px 16px -2px rgba(145, 108, 82, 0.06),
+        inset 0 1px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -1px 1px rgba(232, 213, 181, 0.25);
+      --glass-shadow-hover: 
+        0 32px 64px -14px rgba(145, 108, 82, 0.24),
+        0 8px 24px -4px rgba(184, 146, 98, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 1);
+    }
+
+    /* ---------- AMBIENT AURORA GLASS BACKGROUND ---------- */
     .bg-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0;
       z-index: -3;
-      background: linear-gradient(135deg, #fcf8f3 0%, #f9e3e0 35%, #e8d5b5 70%, #fefcf9 100%);
-      background-size: 400% 400%;
-      animation: gradientShift 20s ease infinite;
+      background: linear-gradient(125deg, #fcf8f3 0%, #f9e2df 32%, #eed9bc 68%, #fdf9f4 100%);
+      background-size: 300% 300%;
+      animation: gradientShift 22s ease infinite;
+    }
+
+    /* Subtle noise grain overlay for tactile luxury glass feel */
+    .bg-grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.035;
+      pointer-events: none;
+      background-image: radial-gradient(#362724 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
     }
 
     .bg-orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(90px);
+      filter: blur(85px);
       z-index: -2;
-      opacity: 0.55;
-      animation: floatOrb 15s infinite alternate ease-in-out;
+      pointer-events: none;
+      animation: floatOrb 18s infinite alternate ease-in-out;
     }
 
-    .orb-1 { width: 450px; height: 450px; background: rgba(249, 227, 224, 0.9); top: -10%; left: -10%; }
-    .orb-2 { width: 600px; height: 600px; background: rgba(232, 213, 181, 0.7); bottom: -20%; right: -10%; animation-delay: -5s; }
-    .orb-3 { width: 350px; height: 350px; background: rgba(255, 255, 255, 0.9); top: 40%; left: 50%; animation-delay: -2s; }
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(246, 208, 203, 0.85) 0%, rgba(249, 227, 224, 0) 70%);
+      top: -12%;
+      left: -8%;
+    }
+
+    .orb-2 {
+      width: 640px;
+      height: 640px;
+      background: radial-gradient(circle, rgba(232, 207, 168, 0.75) 0%, rgba(232, 213, 181, 0) 70%);
+      bottom: -18%;
+      right: -10%;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%);
+      top: 38%;
+      left: 48%;
+      animation-delay: -3s;
+    }
 
     @keyframes gradientShift {
       0% { background-position: 0% 50%; }
@@ -66,87 +132,144 @@
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(50px, -60px) scale(1.15); }
-    }
-
-    /* Palette Variables */
-    :root {
-      --champagne: #e8d5b5;
-      --blush: #f9e3e0;
-      --gold-accent: #c9a87c;
-      --charcoal: #3e2e2b;
-      --text-soft: #5b4a45;
-      
-      /* Premium Glass Variables */
-      --glass-bg: rgba(255, 255, 255, 0.35);
-      --glass-border: rgba(255, 255, 255, 0.7);
-      --glass-shadow: 0 20px 40px -10px rgba(180, 140, 110, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      --glass-shadow-hover: 0 30px 60px -12px rgba(180, 140, 110, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      100% { transform: translate(45px, -55px) scale(1.12); }
     }
 
     h1, h2, h3, h4 {
       font-family: 'Playfair Display', serif;
       font-weight: 500;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       color: var(--charcoal);
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 2rem;
+    }
+
+    /* ---------- CORE GLASSMORPHISM SYSTEM ---------- */
+    .glass-panel {
+      background: var(--glass-surface);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-bottom-color: var(--glass-border-subtle);
+      border-right-color: var(--glass-border-subtle);
+      border-radius: 26px;
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Top specular light edge */
+    .glass-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      pointer-events: none;
+    }
+
+    .glass-panel:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    /* Glass Pill Badge */
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.4rem;
+      border-radius: 999px;
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 24px -6px rgba(145, 108, 82, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      font-weight: 600;
     }
 
     /* ---------- FLOATING MUSIC CONTROL (GLASSY) ---------- */
     .music-toggle {
       position: fixed;
-      bottom: 2rem;
-      right: 2rem;
+      bottom: 1.75rem;
+      right: 1.75rem;
       z-index: 9000;
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      gap: 0.65rem;
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
       border: 1px solid var(--glass-border);
       color: var(--charcoal);
-      padding: 0.7rem 1.4rem;
-      border-radius: 50px;
+      padding: 0.72rem 1.45rem;
+      border-radius: 999px;
       font-family: 'Poppins', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 500;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       cursor: pointer;
       box-shadow: var(--glass-shadow);
-      transition: all 0.4s ease;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       opacity: 0;
       visibility: hidden;
     }
 
-    .music-toggle.visible { opacity: 1; visibility: visible; }
-    .music-toggle:hover { background: rgba(255, 255, 255, 0.6); transform: translateY(-3px); box-shadow: var(--glass-shadow-hover); }
+    .music-toggle.visible {
+      opacity: 1;
+      visibility: visible;
+    }
 
-    .music-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
-    .music-bars span { width: 2px; background-color: var(--gold-accent); border-radius: 2px; height: 4px; transition: height 0.2s ease; }
+    .music-toggle:hover {
+      background: rgba(255, 255, 255, 0.78);
+      transform: translateY(-3px);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .music-bars span {
+      width: 2px;
+      background-color: var(--gold-accent);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
     .music-toggle.playing .music-bars span:nth-child(1) { animation: soundBar 0.8s infinite ease-in-out; }
     .music-toggle.playing .music-bars span:nth-child(2) { animation: soundBar 0.6s infinite ease-in-out 0.2s; }
     .music-toggle.playing .music-bars span:nth-child(3) { animation: soundBar 0.9s infinite ease-in-out 0.4s; }
 
-    @keyframes soundBar { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+    @keyframes soundBar {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
 
-    /* ---------- OPENING SCREEN ---------- */
+    /* ---------- OPENING SCREEN (FROSTED GLASS GATE) ---------- */
     .opening-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      background: rgba(252, 248, 243, 0.5);
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
+      inset: 0;
+      background: rgba(252, 248, 243, 0.42);
+      backdrop-filter: blur(32px) saturate(160%);
+      -webkit-backdrop-filter: blur(32px) saturate(160%);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
@@ -155,184 +278,644 @@
       padding: 1.5rem;
     }
 
-    .opening-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .opening-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-    .opening-sub { font-size: 0.95rem; letter-spacing: 0.35em; text-transform: uppercase; font-weight: 500; color: var(--gold-accent); margin-bottom: 1.5rem; }
-    .opening-title { font-size: clamp(2.8rem, 8vw, 5.2rem); font-family: 'Playfair Display', serif; font-weight: 500; color: var(--charcoal); line-height: 1.1; margin-bottom: 0.75rem; }
-    .opening-name { font-size: clamp(2.2rem, 7vw, 4.5rem); font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; color: var(--gold-accent); margin-bottom: 2rem; text-shadow: 0 5px 20px rgba(201, 168, 124, 0.2); }
-    .opening-desc { font-size: 1.1rem; font-weight: 400; color: var(--text-soft); max-width: 500px; margin: 0 auto 3rem; letter-spacing: 0.03em; }
+    .opening-glass-box {
+      max-width: 640px;
+      width: 100%;
+      padding: 4rem 2.75rem;
+      border-radius: 32px;
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(30px) saturate(170%);
+      -webkit-backdrop-filter: blur(30px) saturate(170%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-hover);
+      position: relative;
+      overflow: hidden;
+    }
 
-    /* Premium Glass Button */
-    .btn-elegant {
-      display: inline-block;
+    .opening-glass-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    }
+
+    .opening-sub {
+      margin-bottom: 1.5rem;
+    }
+
+    .opening-title {
+      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      color: var(--charcoal);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .opening-name {
+      font-size: clamp(1.9rem, 5.5vw, 3.2rem);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-accent);
+      margin-bottom: 1.6rem;
+      text-shadow: 0 4px 18px rgba(184, 146, 98, 0.18);
+    }
+
+    .opening-desc {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--text-soft);
+      max-width: 440px;
+      margin: 0 auto 2.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Premium Shimmer Glass Button */
+    .btn-glass {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid var(--glass-border);
       color: var(--charcoal);
       font-family: 'Poppins', sans-serif;
       font-weight: 500;
-      font-size: 0.95rem;
-      letter-spacing: 0.15em;
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      padding: 1.1rem 3.2rem;
-      border-radius: 60px;
+      padding: 1.1rem 3rem;
+      border-radius: 999px;
       cursor: pointer;
-      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
-      background: var(--glass-bg);
-      backdrop-filter: blur(15px);
-      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 28px -8px rgba(145, 108, 82, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
-    .btn-elegant:hover {
-      background: var(--gold-accent);
-      color: #fff;
-      border-color: var(--gold-accent);
-      letter-spacing: 0.2em;
-      box-shadow: 0 15px 35px -8px rgba(201, 168, 124, 0.5);
+    .btn-glass::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.75s ease;
+    }
+
+    .btn-glass:hover::after {
+      left: 140%;
+    }
+
+    .btn-glass:hover {
+      background: linear-gradient(135deg, #c69f6d 0%, #b18855 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 0.21em;
+      box-shadow: 0 18px 36px -8px rgba(177, 136, 85, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
       transform: translateY(-3px);
     }
 
     /* ---------- SUBTLE FLOATING PARTICLES ---------- */
-    .particle { position: fixed; width: 6px; height: 6px; background: var(--gold-accent); border-radius: 50%; opacity: 0.25; pointer-events: none; z-index: 1; animation: floatParticle 14s infinite alternate ease-in-out; }
-    @keyframes floatParticle { 0% { transform: translate(0, 0) scale(1); opacity: 0.1; } 100% { transform: translate(40px, -60px) scale(1.8); opacity: 0.4; } }
-
-    /* ---------- MAIN CONTENT ---------- */
-    .main-content { opacity: 0; transition: opacity 1.2s ease 0.3s; }
-    .main-content.visible { opacity: 1; }
-
-    /* ---------- HERO SECTION ---------- */
-    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem 6rem; overflow: hidden; }
-    .hero-content { position: relative; z-index: 3; max-width: 900px; }
-    .hero-tag { font-size: 0.9rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-accent); margin-bottom: 1.2rem; font-weight: 600; }
-    .hero h1 { font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 500; line-height: 1.1; color: var(--charcoal); margin-bottom: 0.5rem; }
-    .hero h1 span { font-style: italic; color: var(--gold-accent); text-shadow: 0 5px 25px rgba(201, 168, 124, 0.25); }
-    
-    .hero .cake-illustration { margin: 2.5rem auto 1rem; width: 180px; max-width: 55vw; filter: drop-shadow(0 20px 30px rgba(201, 168, 124, 0.3)); }
-    .cake-svg { width: 100%; height: auto; display: block; }
-    .flame-flicker { transform-origin: 100px 32px; animation: flicker 2.2s infinite alternate ease-in-out; }
-    @keyframes flicker { 0% { transform: scale(1) rotate(-1deg); opacity: 0.92; } 50% { transform: scale(1.06) rotate(1.5deg); opacity: 1; } 100% { transform: scale(0.97) rotate(-0.5deg); opacity: 0.88; } }
-
-    .hero-sub { font-size: 1.15rem; font-weight: 400; letter-spacing: 0.08em; color: var(--text-soft); margin-top: 1.5rem; }
-    .hero-from { margin-top: 0.75rem; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; color: var(--gold-accent); }
-
-    /* ---------- GLASSMORPHISM CARDS ---------- */
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      box-shadow: var(--glass-shadow);
-      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    .particle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 10px rgba(201, 168, 124, 0.5);
+      border-radius: 50%;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatParticle 14s infinite alternate ease-in-out;
     }
 
-    .glass-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--glass-shadow-hover);
+    @keyframes floatParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.15; }
+      100% { transform: translate(40px, -60px) scale(1.7); opacity: 0.45; }
+    }
+
+    /* ---------- MAIN CONTENT ---------- */
+    .main-content {
+      opacity: 0;
+      transition: opacity 1.2s ease 0.25s;
+    }
+
+    .main-content.visible {
+      opacity: 1;
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 1.5rem 6rem;
+      overflow: hidden;
+    }
+
+    .hero-glass-stage {
+      position: relative;
+      z-index: 3;
+      max-width: 860px;
+      width: 100%;
+      padding: 4.5rem 3rem;
+      border-radius: 36px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.18) 100%);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .hero-glass-stage::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+    }
+
+    .hero-tag {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.9rem, 8vw, 5.8rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 span {
+      font-style: italic;
+      color: var(--gold-accent);
+      text-shadow: 0 5px 25px rgba(184, 146, 98, 0.22);
+    }
+
+    .hero .cake-illustration {
+      margin: 2.2rem auto 1rem;
+      width: 165px;
+      max-width: 50vw;
+      filter: drop-shadow(0 18px 28px rgba(184, 146, 98, 0.26));
+    }
+
+    .cake-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .flame-flicker {
+      transform-origin: 100px 32px;
+      animation: flicker 2.2s infinite alternate ease-in-out;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-1deg); opacity: 0.92; }
+      50% { transform: scale(1.06) rotate(1.5deg); opacity: 1; }
+      100% { transform: scale(0.97) rotate(-0.5deg); opacity: 0.88; }
+    }
+
+    .hero-sub {
+      font-size: 1.12rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      margin-top: 1.25rem;
+    }
+
+    .hero-from {
+      margin-top: 0.85rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--gold-accent);
     }
 
     /* ---------- MESSAGE SECTION ---------- */
-    .message-section { padding: 8rem 2rem; position: relative; }
-    .message-card { max-width: 780px; margin: 0 auto; padding: 4rem 3rem; text-align: center; }
-    .message-card h2 { font-size: 2.8rem; font-weight: 500; margin-bottom: 2rem; color: var(--charcoal); }
-    .message-card h2 i { font-style: italic; color: var(--gold-accent); }
-    .message-text { font-size: 1.15rem; font-weight: 400; color: var(--text-soft); line-height: 1.95; letter-spacing: 0.01em; }
-    .message-signature { margin-top: 2.5rem; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.6rem; color: var(--gold-accent); }
-
-    /* ---------- PREMIUM POLAROID GALLERY ---------- */
-    .gallery-section { padding: 6.5rem 2rem 8.5rem; position: relative; }
-    .gallery-header { text-align: center; margin-bottom: 3.5rem; }
-    .gallery-header h2 { font-size: 2.8rem; font-weight: 500; margin-bottom: 0.5rem; }
-    .gallery-header h2 i { font-style: italic; color: var(--gold-accent); }
-    .gallery-header p { color: var(--text-soft); font-size: 0.95rem; letter-spacing: 0.05em; font-weight: 500; }
-
-    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; max-width: 860px; margin: 0 auto; }
-
-    /* Polaroid Glass Frame */
-    .polaroid-card {
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-      padding: 1rem 1rem 2.4rem 1rem;
-      border-radius: 12px;
-      box-shadow: 0 15px 35px -10px rgba(62, 46, 43, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      cursor: pointer;
-      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+    .message-section {
+      padding: 6rem 1.5rem;
       position: relative;
+    }
+
+    .message-card {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4.25rem 3.25rem;
+      text-align: center;
+    }
+
+    .message-card h2 {
+      font-size: 2.75rem;
+      font-weight: 500;
+      margin-bottom: 1.75rem;
+      color: var(--charcoal);
+    }
+
+    .message-card h2 i {
+      font-style: italic;
+      color: var(--gold-accent);
+    }
+
+    .glass-divider {
+      width: 90px;
+      height: 1px;
+      margin: 0 auto 2rem;
+      background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+      opacity: 0.65;
+    }
+
+    .message-text {
+      font-size: 1.12rem;
+      font-weight: 400;
+      color: var(--text-soft);
+      line-height: 1.95;
+      letter-spacing: 0.01em;
+    }
+
+    .message-signature {
+      margin-top: 2.5rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.6rem;
+      color: var(--gold-accent);
+    }
+
+    /* ---------- PREMIUM GLASS POLAROID GALLERY ---------- */
+    .gallery-section {
+      padding: 6rem 1.5rem 7.5rem;
+      position: relative;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .gallery-header h2 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      margin-top: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .gallery-header h2 i {
+      font-style: italic;
+      color: var(--gold-accent);
+    }
+
+    .gallery-header p {
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      font-weight: 400;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.8rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Translucent Frosted Glass Polaroid Frame */
+    .polaroid-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.38) 100%
+      );
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      padding: 1rem 1rem 2.2rem 1rem;
+      border-radius: 20px;
+      box-shadow: var(--glass-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .polaroid-card:nth-child(odd) { transform: rotate(-1.5deg); }
-    .polaroid-card:nth-child(even) { transform: rotate(1.5deg); }
-    .polaroid-card:hover { transform: translateY(-12px) rotate(0deg) scale(1.03); box-shadow: 0 30px 60px -15px rgba(62, 46, 43, 0.25), inset 0 1px 0 rgba(255, 255, 255, 1); z-index: 5; }
+    /* Diagonal Glass Glare Effect */
+    .polaroid-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.8s ease;
+      pointer-events: none;
+    }
 
-    .polaroid-photo { width: 100%; aspect-ratio: 1 / 1.05; overflow: hidden; background: var(--cream); position: relative; border-radius: 6px; }
-    .polaroid-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.4, 1); }
-    .polaroid-card:hover .polaroid-photo img { transform: scale(1.06); }
-    .polaroid-caption { margin-top: 0.95rem; text-align: center; font-family: 'Caveat', cursive; font-size: 1.6rem; color: var(--charcoal); letter-spacing: 0.02em; }
+    .polaroid-card:hover::after {
+      left: 150%;
+    }
 
-    /* Lightbox */
-    .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(30, 20, 15, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 20000; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0.45s ease; padding: 1.5rem; }
-    .lightbox.open { opacity: 1; visibility: visible; }
-    .lightbox-polaroid { background: rgba(255, 255, 255, 0.95); padding: 1rem 1rem 2.6rem 1rem; border-radius: 12px; max-width: 90vw; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6); text-align: center; border: 1px solid rgba(255, 255, 255, 0.5); }
-    .lightbox-img { max-width: 82vw; max-height: 70vh; object-fit: contain; display: block; margin: 0 auto; border-radius: 6px; }
-    .lightbox-caption { margin-top: 1rem; font-family: 'Caveat', cursive; font-size: 1.8rem; color: var(--charcoal); }
-    .lightbox-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 3rem; color: var(--champagne); cursor: pointer; font-weight: 300; line-height: 1; transition: transform 0.3s ease; }
-    .lightbox-close:hover { transform: rotate(90deg); color: #fff; }
+    .polaroid-card:nth-child(odd) { transform: rotate(-1.4deg); }
+    .polaroid-card:nth-child(even) { transform: rotate(1.4deg); }
+
+    .polaroid-card:hover {
+      transform: translateY(-12px) rotate(0deg) scale(1.025);
+      box-shadow: var(--glass-shadow-hover);
+      border-color: #ffffff;
+      z-index: 5;
+    }
+
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1.05;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.5);
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid-card:hover .polaroid-photo img {
+      transform: scale(1.06);
+    }
+
+    .polaroid-caption {
+      margin-top: 1rem;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      color: var(--charcoal);
+      letter-spacing: 0.02em;
+    }
+
+    /* ---------- FROSTED GLASS LIGHTBOX ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 24, 20, 0.65);
+      backdrop-filter: blur(26px) saturate(140%);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 20000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-polaroid {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 1.1rem 1.1rem 2.4rem 1.1rem;
+      border-radius: 22px;
+      max-width: 90vw;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 #ffffff;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .lightbox-img {
+      max-width: 82vw;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      border-radius: 12px;
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.8rem;
+      color: var(--charcoal);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.75rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: 300;
+      line-height: 1;
+      transition: all 0.35s ease;
+    }
+
+    .lightbox-close:hover {
+      transform: rotate(90deg);
+      background: rgba(255, 255, 255, 0.32);
+    }
 
     /* ---------- SURPRISE SECTION ---------- */
-    .surprise-section { padding: 7rem 2rem 9rem; text-align: center; position: relative; }
-    .surprise-label { font-size: 0.9rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-accent); margin-bottom: 0.75rem; font-weight: 600; }
-    .surprise-section h2 { font-size: 2.6rem; margin-bottom: 1.5rem; }
-    
-    .surprise-btn {
-      margin-top: 1rem; border: 1px solid var(--glass-border); color: var(--charcoal); font-size: 0.95rem; padding: 1.15rem 3.2rem; border-radius: 60px; cursor: pointer; letter-spacing: 0.15em; text-transform: uppercase; font-family: 'Poppins', sans-serif; font-weight: 500; transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1); background: var(--glass-bg); backdrop-filter: blur(15px); box-shadow: var(--glass-shadow);
+    .surprise-section {
+      padding: 6rem 1.5rem 7.5rem;
+      text-align: center;
+      position: relative;
     }
-    .surprise-btn:hover { background: var(--gold-accent); color: #fff; border-color: var(--gold-accent); letter-spacing: 0.2em; box-shadow: 0 20px 40px -10px rgba(201, 168, 124, 0.6); transform: translateY(-3px); }
 
-    .surprise-message { max-width: 640px; margin: 3rem auto 0; padding: 3rem 2.5rem; opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; pointer-events: none; display: none; }
-    .surprise-message.reveal { display: block; opacity: 1; transform: translateY(0); pointer-events: auto; animation: fadeReveal 0.8s ease forwards; }
-    @keyframes fadeReveal { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    .surprise-message p { font-size: 1.15rem; font-weight: 400; line-height: 1.9; color: var(--text-soft); }
-    .surprise-message .surprise-sign { margin-top: 2rem; font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold-accent); font-size: 1.5rem; }
+    .surprise-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4rem 2.5rem;
+    }
+
+    .surprise-section h2 {
+      font-size: 2.6rem;
+      margin-top: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .surprise-message {
+      max-width: 620px;
+      margin: 2.75rem auto 0;
+      padding: 2.75rem 2.25rem;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.32));
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      pointer-events: none;
+      display: none;
+    }
+
+    .surprise-message.reveal {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      animation: fadeReveal 0.8s ease forwards;
+    }
+
+    @keyframes fadeReveal {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .surprise-message p {
+      font-size: 1.12rem;
+      font-weight: 400;
+      line-height: 1.9;
+      color: var(--text-soft);
+    }
+
+    .surprise-message .surprise-sign {
+      margin-top: 1.85rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold-accent);
+      font-size: 1.55rem;
+    }
 
     /* ---------- CONFETTI CANVAS ---------- */
-    #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15000; }
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15000;
+    }
 
-    /* ---------- FINAL WISHES & FOOTER ---------- */
-    .final-section { padding: 8rem 2rem 5rem; text-align: center; }
-    .final-section h2 { font-size: clamp(2rem, 4.8vw, 3.4rem); font-weight: 400; max-width: 880px; margin: 0 auto 3rem; line-height: 1.45; color: var(--charcoal); font-family: 'Playfair Display', serif; font-style: italic; }
-    .final-section h2 span { color: var(--gold-accent); }
-    .footer-credit { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(232, 213, 181, 0.5); font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-soft); font-weight: 500; }
-    .footer-credit span { font-family: 'Playfair Display', serif; font-style: italic; text-transform: none; font-size: 1.3rem; letter-spacing: 0.03em; color: var(--gold-accent); }
+    /* ---------- FINAL WISHES & GLASS FOOTER ---------- */
+    .final-section {
+      padding: 4rem 1.5rem 5rem;
+      text-align: center;
+    }
+
+    .final-glass-card {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 4rem 2.5rem 3rem;
+    }
+
+    .final-section h2 {
+      font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+      font-weight: 400;
+      max-width: 780px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.45;
+      color: var(--charcoal);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    .final-section h2 span {
+      color: var(--gold-accent);
+    }
+
+    .footer-credit {
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .footer-credit span {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      text-transform: none;
+      font-size: 1.3rem;
+      letter-spacing: 0.03em;
+      color: var(--gold-accent);
+    }
 
     /* ---------- RESPONSIVE ---------- */
     @media (max-width: 700px) {
-      .container { padding: 0 1.25rem; }
-      .message-card { padding: 2.5rem 1.5rem; }
-      .message-card h2 { font-size: 2.2rem; }
-      .message-text { font-size: 1.05rem; }
+      .container { padding: 0 1rem; }
+      .opening-glass-box { padding: 3rem 1.5rem; border-radius: 24px; }
+      .hero-glass-stage { padding: 3.25rem 1.5rem; border-radius: 26px; }
+      .message-card { padding: 2.75rem 1.5rem; }
+      .message-card h2 { font-size: 2.15rem; }
+      .message-text { font-size: 1.04rem; }
       .gallery-grid { grid-template-columns: 1fr; gap: 2.2rem; max-width: 380px; }
       .polaroid-card:nth-child(odd), .polaroid-card:nth-child(even) { transform: rotate(0deg); }
-      .btn-elegant, .surprise-btn { padding: 1rem 2rem; font-size: 0.88rem; }
-      .lightbox-close { top: 1rem; right: 1.5rem; font-size: 2.5rem; }
-      .hero { padding: 3rem 1.5rem 5rem; }
-      .music-toggle { bottom: 1.25rem; right: 1.25rem; padding: 0.6rem 1rem; font-size: 0.75rem; }
+      .surprise-wrapper { padding: 3rem 1.35rem; }
+      .surprise-message { padding: 2rem 1.35rem; }
+      .btn-glass { padding: 1rem 2rem; font-size: 0.84rem; }
+      .final-glass-card { padding: 3rem 1.5rem 2.25rem; }
+      .music-toggle { bottom: 1.25rem; right: 1.25rem; padding: 0.6rem 1.05rem; font-size: 0.72rem; }
     }
 
     /* Scroll Reveal */
-    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
-    .fade-up.appear { opacity: 1; transform: translateY(0); }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fade-up.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
 
-  <!-- PREMIUM GLASSY BACKGROUND -->
+  <!-- AMBIENT GLASSY BACKGROUND -->
   <div class="bg-canvas"></div>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
   <div class="bg-orb orb-3"></div>
+  <div class="bg-grain"></div>
 
   <!-- FLOATING PARTICLES -->
   <div class="particle" style="top: 15%; left: 10%; animation-duration: 18s;"></div>
@@ -341,7 +924,7 @@
   <div class="particle" style="top: 80%; left: 20%; animation-duration: 20s; width: 10px; height: 10px;"></div>
   <div class="particle" style="top: 25%; left: 75%; animation-duration: 19s; width: 7px; height: 7px;"></div>
 
-  <!-- FLOATING MUSIC TOGGLE -->
+  <!-- FLOATING MUSIC CONTROL -->
   <button class="music-toggle" id="musicToggle" aria-label="Toggle Happy Birthday Music">
     <span class="music-bars">
       <span></span>
@@ -354,22 +937,24 @@
   <!-- CONFETTI CANVAS -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- OPENING OVERLAY (GLASSY) -->
+  <!-- OPENING OVERLAY (FROSTED GLASS) -->
   <div class="opening-overlay" id="openingOverlay">
-    <div class="opening-sub">A Special Day, A Special Person</div>
-    <div class="opening-title">Nisha,</div>
-    <div class="opening-name">Something Special Is Waiting For You</div>
-    <p class="opening-desc">Crafted with love &amp; warmth by Danish, just for you.</p>
-    <button class="btn-elegant" id="openSurpriseBtn">Open Your Surprise</button>
+    <div class="opening-glass-box">
+      <div class="glass-pill opening-sub">A Special Day · A Special Person</div>
+      <div class="opening-title">Nisha,</div>
+      <div class="opening-name">Something Special Is Waiting For You</div>
+      <p class="opening-desc">Crafted with love &amp; warmth by Danish, just for you.</p>
+      <button class="btn-glass" id="openSurpriseBtn">Open Your Surprise</button>
+    </div>
   </div>
 
   <!-- MAIN CONTENT -->
   <main class="main-content" id="mainContent">
 
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION (GLASS STAGE) -->
     <section class="hero">
-      <div class="hero-content">
-        <div class="hero-tag">Celebrating You</div>
+      <div class="hero-glass-stage">
+        <div class="glass-pill hero-tag">Celebrating You</div>
         <h1>Happy Birthday, <span>Nisha!</span></h1>
         
         <!-- Elegant Cake Illustration -->
@@ -399,11 +984,12 @@
       </div>
     </section>
 
-    <!-- PERSONALIZED MESSAGE (GLASS CARD) -->
+    <!-- PERSONALIZED MESSAGE (FROSTED GLASS PANEL) -->
     <section class="message-section fade-up">
       <div class="container">
-        <div class="glass-card message-card">
+        <div class="glass-panel message-card">
           <h2>To My Dearest <i>Nisha</i></h2>
+          <div class="glass-divider"></div>
           <p class="message-text">
             On this beautiful day, I want you to know how much light and warmth you bring into my life. 
             Your smile is my favourite sunrise, and your laughter is my favourite melody. 
@@ -418,10 +1004,11 @@
       </div>
     </section>
 
-    <!-- PREMIUM POLAROID GALLERY -->
+    <!-- PREMIUM GLASS POLAROID GALLERY -->
     <section class="gallery-section fade-up">
       <div class="container">
         <div class="gallery-header">
+          <div class="glass-pill">Captured Moments</div>
           <h2>Our <i>Memories</i></h2>
           <p>Tap any Polaroid to view closer</p>
         </div>
@@ -463,23 +1050,25 @@
       </div>
     </section>
 
-    <!-- SPECIAL SURPRISE (GLASS CARD) -->
+    <!-- SPECIAL SURPRISE (GLASS PANEL) -->
     <section class="surprise-section fade-up">
       <div class="container">
-        <div class="surprise-label">One More Thing</div>
-        <h2>A Hidden Note For You</h2>
-        <button class="surprise-btn" id="surpriseBtn">Tap to Reveal Your Surprise</button>
-        
-        <div class="glass-card surprise-message" id="surpriseMessage">
-          <p>
-            Happy birthday!! <br><br>
-            To my favorite person, the one who always makes my heart feel safe and happy. 
-            Thank you for staying, for understanding me, and for loving me with all your heart. 
-            I'm beyond grateful to have you in my life. I love you, and I hope this year brings you 
-            more joy, more strength, and everything you've been praying for. <br><br>
-            Happy birthday, my love. &lt;33
-          </p>
-          <div class="surprise-sign">Nisha my love ❤️</div>
+        <div class="glass-panel surprise-wrapper">
+          <div class="glass-pill">One More Thing</div>
+          <h2>A Hidden Note For You</h2>
+          <button class="btn-glass" id="surpriseBtn">Tap to Reveal Your Surprise</button>
+          
+          <div class="surprise-message" id="surpriseMessage">
+            <p>
+              Happy birthday!! <br><br>
+              To my favorite person, the one who always makes my heart feel safe and happy. 
+              Thank you for staying, for understanding me, and for loving me with all your heart. 
+              I'm beyond grateful to have you in my life. I love you, and I hope this year brings you 
+              more joy, more strength, and everything you've been praying for. <br><br>
+              Happy birthday, my love. &lt;33
+            </p>
+            <div class="surprise-sign">Nisha my love ❤️</div>
+          </div>
         </div>
       </div>
     </section>
@@ -487,9 +1076,11 @@
     <!-- FINAL WISHES -->
     <section class="final-section fade-up">
       <div class="container">
-        <h2>May your smile always shine and your dreams turn into beautiful realities. <br><span>Happy Birthday, Nisha!</span></h2>
-        <div class="footer-credit">
-          Made with love &amp; wished by <span>Danish</span>
+        <div class="glass-panel final-glass-card">
+          <h2>May your smile always shine and your dreams turn into beautiful realities. <br><span>Happy Birthday, Nisha!</span></h2>
+          <div class="footer-credit">
+            Made with love &amp; wished by <span>Danish</span>
+          </div>
         </div>
       </div>
     </section>
@@ -684,9 +1275,9 @@
           surpriseMsg.classList.add('reveal');
           surpriseRevealed = true;
           surpriseBtn.textContent = 'Surprise Revealed ✨';
-          surpriseBtn.style.background = 'var(--gold-accent)';
+          surpriseBtn.style.background = 'linear-gradient(135deg, #c69f6d 0%, #b18855 100%)';
           surpriseBtn.style.color = '#fff';
-          surpriseBtn.style.borderColor = 'var(--gold-accent)';
+          surpriseBtn.style.borderColor = 'rgba(255, 255, 255, 0.65)';
           surpriseBtn.style.letterSpacing = '0.2em';
           startConfetti();
         } else {
@@ -700,7 +1291,7 @@
       let animationId = null;
       let particles = [];
       const maxParticles = 120;
-      const colors = ['#e8d5b5', '#f9e3e0', '#dfc8a8', '#f4e9d8', '#c9a87c', '#e8c4bc'];
+      const colors = ['#e8d5b5', '#f9e3e0', '#dfc8a8', '#ffffff', '#c9a87c', '#e8c4bc'];
 
       function resizeCanvas() {
         canvas.width = window.innerWidth;
